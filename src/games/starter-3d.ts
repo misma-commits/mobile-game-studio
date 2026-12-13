@@ -87,24 +87,100 @@ export function startStarter3d(parent: HTMLElement): () => void {
     }
   }
 
-  // Personagem.
+  // Personagem principal — proporções estilizadas de herói (cabeça ~1/4
+  // da altura), rosto, cabelo, boné com aba, jaqueta, mochila, braços
+  // com mãos e tênis. Nada de boneco de caixinha.
   const player = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.85, 0.42), mat(0x1565c0));
-  body.position.y = 0.75;
-  body.castShadow = true;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 18, 14), mat(0xffcc9e));
-  head.position.y = 1.55;
-  head.castShadow = true;
-  const cap = new THREE.Mesh(
-    new THREE.SphereGeometry(0.36, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-    mat(0xd32f2f),
-  );
-  cap.position.y = 1.6;
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.5, 0.26), mat(0x263238));
-  legL.position.set(-0.16, 0.25, 0);
+  const skin = mat(0xffcc9e);
+  const jacket = mat(0x1565c0);
+  const pants = mat(0x37474f);
+  const shoe = mat(0xffffff);
+  const hair = mat(0x4e342e);
+
+  const legL = new THREE.Group();
+  legL.position.set(-0.16, 0.78, 0);
+  const legLMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.42, 4, 10), pants);
+  legLMesh.position.y = -0.34;
+  const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.13, 0.38), shoe);
+  shoeL.position.set(0, -0.71, 0.06);
+  legL.add(legLMesh, shoeL);
   const legR = legL.clone();
   legR.position.x = 0.16;
-  player.add(body, head, cap, legL, legR);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.42, 6, 14), jacket);
+  torso.position.y = 1.12;
+  torso.scale.set(1, 1, 0.78);
+  torso.castShadow = true;
+  const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.36, 0.12, 16), mat(0x263238));
+  belt.position.y = 0.86;
+  belt.scale.z = 0.78;
+  const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.62, 0.24), mat(0xef6c00));
+  backpack.position.set(0, 1.16, -0.36);
+  backpack.castShadow = true;
+  const backpackFlap = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.2, 0.26), mat(0xe65100));
+  backpackFlap.position.set(0, 1.42, -0.36);
+
+  function makeArm(side: number): THREE.Group {
+    const arm = new THREE.Group();
+    arm.position.set(0.42 * side, 1.38, 0);
+    const sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.34, 4, 10), jacket);
+    sleeve.position.y = -0.26;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.115, 12, 10), skin);
+    hand.position.y = -0.56;
+    arm.add(sleeve, hand);
+    arm.rotation.z = 0.14 * side;
+    return arm;
+  }
+  const armL = makeArm(-1);
+  const armR = makeArm(1);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.16, 12), skin);
+  neck.position.y = 1.56;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 18), skin);
+  head.position.y = 1.88;
+  head.scale.set(0.94, 1.02, 0.96);
+  head.castShadow = true;
+  // Rosto: olhos com brilho, sobrancelhas, nariz, boca, bochechas.
+  for (const side of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), mat(0x212121));
+    eye.position.set(0.12 * side, 1.92, 0.305);
+    const glint = new THREE.Mesh(
+      new THREE.SphereGeometry(0.016, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    );
+    glint.position.set(0.135 * side, 1.94, 0.345);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.025, 0.02), hair);
+    brow.position.set(0.12 * side, 2.02, 0.31);
+    brow.rotation.z = -0.15 * side;
+    const cheek = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 10, 8),
+      mat(0xffab91),
+    );
+    cheek.position.set(0.20 * side, 1.80, 0.26);
+    cheek.scale.z = 0.45;
+    player.add(eye, glint, brow, cheek);
+  }
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), mat(0xf0b27a));
+  nose.position.set(0, 1.85, 0.34);
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 8, 16, Math.PI), mat(0x8d4e2f));
+  mouth.position.set(0, 1.76, 0.315);
+  mouth.rotation.z = Math.PI;
+  // Cabelo + boné com aba pra frente.
+  const hairCap = new THREE.Mesh(
+    new THREE.SphereGeometry(0.355, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.52),
+    hair,
+  );
+  hairCap.position.y = 1.93;
+  hairCap.scale.set(0.96, 1, 0.98);
+  const capTop = new THREE.Mesh(
+    new THREE.SphereGeometry(0.365, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.42),
+    mat(0xd32f2f),
+  );
+  capTop.position.y = 1.99;
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.32, 0.035, 20, 1, false, -0.9, 1.8), mat(0xb71c1c));
+  brim.position.set(0, 2.08, 0.16);
+  brim.rotation.x = 0.12;
+  player.add(legL, legR, torso, belt, backpack, backpackFlap, armL, armR, neck, head, nose, mouth, hairCap, capTop, brim);
   scene.add(player);
 
   // Cristais coletáveis.
@@ -358,11 +434,17 @@ export function startStarter3d(parent: HTMLElement): () => void {
         while (diff < -Math.PI) diff += Math.PI * 2;
         player.rotation.y += diff * Math.min(1, dt * 12);
         walkPhase += dt * 11;
-        legL.rotation.x = Math.sin(walkPhase) * 0.7;
-        legR.rotation.x = -Math.sin(walkPhase) * 0.7;
+        legL.rotation.x = Math.sin(walkPhase) * 0.75;
+        legR.rotation.x = -Math.sin(walkPhase) * 0.75;
+        armL.rotation.x = -Math.sin(walkPhase) * 0.65;
+        armR.rotation.x = Math.sin(walkPhase) * 0.65;
+        player.position.y = Math.abs(Math.sin(walkPhase)) * 0.05;
       } else {
         legL.rotation.x *= 0.8;
         legR.rotation.x *= 0.8;
+        armL.rotation.x *= 0.8;
+        armR.rotation.x *= 0.8;
+        player.position.y *= 0.8;
       }
 
       // Limite do mundo + colisão circular simples.
