@@ -16,4 +16,4 @@ server in Settings → MCP.
 
 Both get the same MCP tools — `studio_info`, `list_skills`,
 `scaffold_game`, `android_build_plan` — and should read `AGENTS.md`
-before writing code. The specialist skills (237 external, installed via AGENTS.md; 4 bundled in the plugin) live in `.agents/skills/`.
+before writing code. The specialist skills (237 external, installed via AGENTS.md; 5 bundled in the plugin) live in `.agents/skills/`.
