@@ -1,7 +1,7 @@
 # Mobile Game Studio — MCP server
 
 Zero-dependency MCP server (stdio) that lets any AI agent work with the
-studio: inspect the project, list the 237 specialist skills, scaffold a
+studio: inspect the project, list the specialist skills (237 external, installed via AGENTS.md; 4 bundled in the plugin), scaffold a
 new Phaser/Three.js game and plan the signed Android `.aab` build.
 
 ## Run
