@@ -1,0 +1,40 @@
+{
+  "asset_id": "benchmark-chest",
+  "provenance": "original design (benchmark prop for the create-3d-asset skill, no reference photo)",
+  "dimensions_m": {
+    "width": 0.99,
+    "height": 0.758,
+    "depth": 0.671
+  },
+  "scale_confidence": "assumed (designed at 0.9 m wide, typical storage chest)",
+  "pivot": "ground-contact center, Y up, -Z forward (latch faces +Z in file; rotate PI in-game if needed)",
+  "collision": {
+    "type": "box",
+    "size_m": [
+      0.99,
+      0.758,
+      0.671
+    ]
+  },
+  "triangles": 672,
+  "materials": 1,
+  "textures": [],
+  "glb_kb": 56.3,
+  "observed": [
+    "curved lid",
+    "iron bands",
+    "offset latch with padlock",
+    "single left side handle",
+    "teal gem inlay"
+  ],
+  "inferred": [
+    "oak planks with seams",
+    "brass rivets",
+    "corner brackets"
+  ],
+  "uncertain": [
+    "interior (not modeled; lid does not open in benchmark v1)"
+  ],
+  "runtime_dependencies": [],
+  "source": "tools/generate-benchmark-chest.mjs"
+}
