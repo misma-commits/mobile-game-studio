@@ -19,8 +19,7 @@ Then, inside Claude Code:
 - MCP tools: `studio_info`, `list_skills`, `scaffold_game`,
   `android_build_plan`
 
-For the full studio (app template, Android project, 237 specialist
-skills), also clone the repo and open it in Claude Code:
+For the full studio (app template, Android project, specialist skills (237 external after the AGENTS.md install step)), also clone the repo and open it in Claude Code:
 
 ```bash
 git clone https://github.com/misma-commits/mobile-game-studio.git
