@@ -30,3 +30,18 @@ work; nobody rewrites another domain's output without reviewing it first.
 
 If `.agents/skills/` exists in the repo, load the specialist skills that
 match each domain before starting that domain's work.
+
+## 3D asset pipeline (per asset)
+
+- **Reference review** — output: asset manifest with observed /
+  inferred / uncertain lists. Verify: every visible mass, opening and
+  handle is listed before modeling starts.
+- **Modeling** — output: `.glb` + editable source, meters, Y-up,
+  ground pivot. Verify: bounding box matches manifest dimensions,
+  triangle/material counts inside the prominence budget.
+- **Integration** — output: asset loaded in-game from `public/assets/`
+  with collision proxy and interaction wired. Verify: offline load,
+  ground contact, pickup/interaction works, cleanup on exit.
+- **QA** — output: front/side/rear/three-quarter renders compared with
+  the reference, correction pass on the largest mismatches, build +
+  playtest report with real numbers (no unmeasured FPS claims).
