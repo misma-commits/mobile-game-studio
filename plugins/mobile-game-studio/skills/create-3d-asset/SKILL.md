@@ -103,3 +103,44 @@ Place the GLB in `public/assets/`, load with `GLTFLoader` behind a
 visible loading/error state, add the manifest's collision proxy, and
 wire interaction (pickup, open, push) through the game's existing
 input. Dispose geometries/materials on exit.
+
+## Main-character quality gate (non-negotiable)
+
+The hero character is the face of the game. A blocky box-person is a
+failed delivery, no matter which AI or model produced it. Before
+shipping any main character, run this multi-role review — each role
+checks one thing and can send the model back:
+
+1. **Silhouette artist** — readable outline at gameplay distance;
+   proportions intentional (stylized hero ≈ head 1/4 of height).
+2. **Anatomy/face reviewer** — eyes with glints, brows, nose, mouth,
+   cheeks, hair mass; no floating or sunken features; face reads
+   friendly/heroic, never uncanny.
+3. **Costume designer** — layered outfit (jacket, belt, backpack,
+   shoes), 3+ materials/colors, one signature item (cap, scarf, emblem).
+4. **Rigger/animator** — pivots at shoulders/hips, arms and legs swing
+   opposite, idle breathing, no limb clipping through the torso.
+5. **Materials/lighting** — skin, cloth, leather and metal respond
+   differently; checked in neutral light and in the game scene.
+6. **QA lead** — front/side/rear/three-quarter renders compared;
+   character tested walking, turning and interacting in-game.
+
+Procedural characters must use capsules/spheres/lathe shapes for limbs
+and head — raw boxes only for hard accessories. Reference
+implementation: the hero in `src/games/starter-3d.ts`.
+
+## External image-to-3D services (optional, user-approved)
+
+Services such as **Tripo**, **Meshy** or **Hitem3D** can generate a
+base mesh from a photo/text when the user has an account/subscription
+and explicitly approves using it. Rules:
+
+- Never sign up, pay, or upload the user's photos without explicit
+  approval for that service and those files.
+- Generated meshes are a starting point, not a delivery: retopologize
+  or decimate to the prominence budget, fix silhouette/face by hand,
+  re-export `.glb`, and run the full verification above.
+- Record the service and plan in the manifest provenance; check the
+  service's license terms for commercial game use before shipping.
+- The studio must keep working without any subscription: procedural
+  modeling is the default path.
