@@ -14,7 +14,7 @@ claude plugin install mobile-game-studio@mobile-game-studio
 
 ## What you get
 
-- **Skills** — `create-mobile-game`, `build-android-aab`,
+- **Skills** — `create-mobile-game`, `create-3d-asset` (photo/text → game-ready .glb), `build-android-aab`,
   `game-studio-team` (invoke as `/mobile-game-studio:create-mobile-game`)
 - **Agents** — `game-designer`, `mobile-game-engineer`, `release-manager`
 - **MCP server** — `mobile-game-studio` tools to inspect the project,
@@ -22,7 +22,7 @@ claude plugin install mobile-game-studio@mobile-game-studio
 
 The plugin works best inside the
 [mobile-game-studio](https://github.com/misma-commits/mobile-game-studio)
-repository, which also carries 237 specialist agent skills in
+repository, which also carries 4 bundled skills, plus 237 external specialist skills in
 `.agents/skills/` for Codex, Cursor, Antigravity and other AI tools.
 Install guides for every environment live in `docs/install/`.
 
