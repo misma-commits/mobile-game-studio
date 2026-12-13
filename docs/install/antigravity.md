@@ -9,7 +9,7 @@ git clone https://github.com/misma-commits/mobile-game-studio.git
 Antigravity picks up:
 
 - `.agent/rules/mobile-game-studio.md` — the studio rules
-- `.agents/skills/` — 237 specialist skills (gamedev, Capacitor, UI/UX,
+- `.agents/skills/` — specialist skills (237 external, installed via AGENTS.md; 4 bundled in the plugin) (gamedev, Capacitor, UI/UX,
   studio production)
 - `AGENTS.md` — the full studio rulebook
 
