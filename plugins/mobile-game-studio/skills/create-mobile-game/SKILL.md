@@ -30,3 +30,14 @@ root first — it holds the studio rules.
 If the repo has `.agents/skills/`, also load the most relevant specialist
 skills for the task (for example `phaser-core`, `threejs-scene-setup`,
 `game-feel`, `level-design`) before writing code.
+
+## Custom 3D models
+
+When a 3D game needs a custom model (prop, item, vehicle, character
+accessory) — from a photo, several photos, or a text description —
+invoke the `create-3d-asset` skill first and integrate the delivered
+`.glb` from `public/assets/` with its manifest collision proxy. For
+third-person games, start from the reusable starter
+(`src/games/starter-3d.ts`): camera follow + touch drag + recenter,
+virtual joystick + action buttons with multitouch, GLB loading with
+loading/error states, objective loop with restart, full cleanup.
