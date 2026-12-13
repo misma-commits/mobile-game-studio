@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.local
+.env
+.env.*
+
+# Android / Capacitor
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+# Binário regenerado no CI (build-android.yml) e localmente com `gradle wrapper`
+android/gradle/wrapper/gradle-wrapper.jar
+*.aab
+*.apk
+
+# IDE / sistema
+.vscode/
+.idea/
+.DS_Store
