@@ -1,6 +1,6 @@
 # Codex / ChatGPT
 
-Codex reads `AGENTS.md` at the repo root and the 237 specialist skills in
+Codex reads `AGENTS.md` at the repo root and the specialist skills (237 external, installed via AGENTS.md; 4 bundled in the plugin) in
 `.agents/skills/` automatically. Just clone and start:
 
 ```bash
