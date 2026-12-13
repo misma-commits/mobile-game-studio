@@ -6,7 +6,7 @@ Estúdio profissional de desenvolvimento de jogos **mobile**:
 - **3D** com [Three.js](https://threejs.org)
 - **Android** com [Capacitor](https://capacitorjs.com) — o `.aab` da Play
   Store é gerado automaticamente na nuvem pelo GitHub Actions
-- **Agentes de IA** com 4 skills bundled no plugin (incl. `create-3d-asset`: foto/texto → modelo 3D `.glb`) e 237 skills externas em `.agents/skills/` após a instalação (gamedev,
+- **Agentes de IA** com 5 skills bundled no plugin (incl. `create-3d-asset`: foto/texto → modelo 3D `.glb`) e 237 skills externas em `.agents/skills/` após a instalação (gamedev,
   superpowers, ui-ux-pro-max, Capgo/Capacitor e
   claude-code-game-studios) — ver `AGENTS.md`
 
