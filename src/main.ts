@@ -1,0 +1,31 @@
+import './style.css';
+
+const menu = document.querySelector<HTMLElement>('#menu')!;
+const gameSection = document.querySelector<HTMLElement>('#game')!;
+const root = document.querySelector<HTMLElement>('#game-root')!;
+let stopCurrent: (() => void) | null = null;
+
+async function start(kind: '2d' | '3d'): Promise<void> {
+  menu.hidden = true;
+  gameSection.hidden = false;
+  root.innerHTML = '';
+  // Lazy import: Phaser e Three.js só carregam quando o jogador escolhe,
+  // mantendo a abertura do app leve no celular.
+  if (kind === '2d') {
+    const { startPhaserDemo } = await import('./games/phaser-demo');
+    stopCurrent = startPhaserDemo(root);
+  } else {
+    const { startThreeDemo } = await import('./games/three-demo');
+    stopCurrent = startThreeDemo(root);
+  }
+}
+
+document.querySelector('#btn-2d')!.addEventListener('click', () => void start('2d'));
+document.querySelector('#btn-3d')!.addEventListener('click', () => void start('3d'));
+document.querySelector('#btn-back')!.addEventListener('click', () => {
+  stopCurrent?.();
+  stopCurrent = null;
+  root.innerHTML = '';
+  gameSection.hidden = true;
+  menu.hidden = false;
+});
