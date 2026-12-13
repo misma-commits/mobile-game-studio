@@ -5,13 +5,16 @@ const gameSection = document.querySelector<HTMLElement>('#game')!;
 const root = document.querySelector<HTMLElement>('#game-root')!;
 let stopCurrent: (() => void) | null = null;
 
-async function start(kind: '2d' | '3d'): Promise<void> {
+async function start(kind: 'neon' | '2d' | '3d'): Promise<void> {
   menu.hidden = true;
   gameSection.hidden = false;
   root.innerHTML = '';
   // Lazy import: Phaser e Three.js só carregam quando o jogador escolhe,
   // mantendo a abertura do app leve no celular.
-  if (kind === '2d') {
+  if (kind === 'neon') {
+    const { startNeonBreaker } = await import('./games/neon-breaker');
+    stopCurrent = startNeonBreaker(root);
+  } else if (kind === '2d') {
     const { startPhaserDemo } = await import('./games/phaser-demo');
     stopCurrent = startPhaserDemo(root);
   } else {
@@ -20,6 +23,7 @@ async function start(kind: '2d' | '3d'): Promise<void> {
   }
 }
 
+document.querySelector('#btn-neon')!.addEventListener('click', () => void start('neon'));
 document.querySelector('#btn-2d')!.addEventListener('click', () => void start('2d'));
 document.querySelector('#btn-3d')!.addEventListener('click', () => void start('3d'));
 document.querySelector('#btn-back')!.addEventListener('click', () => {
