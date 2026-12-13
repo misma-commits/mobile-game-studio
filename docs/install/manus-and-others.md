@@ -4,7 +4,7 @@ Any agent that can clone a repository and read files can run this studio:
 
 1. Clone `https://github.com/misma-commits/mobile-game-studio.git`
 2. Read `AGENTS.md` — the studio rulebook (stack, rules, release flow)
-3. Use the specialist skills in `.agents/skills/` (237 skills: gamedev,
+3. Use the specialist skills in `.agents/skills/` (237 external skills after install: gamedev,
    Phaser, Three.js, Capacitor, UI/UX, studio production)
 4. If the agent supports MCP, connect the studio server:
 
