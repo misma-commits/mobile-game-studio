@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mobile Game Studio</string>
+    <string name="title_activity_main">Mobile Game Studio</string>
+    <string name="package_name">com.aurelio.mobilegamestudio</string>
+    <string name="custom_url_scheme">com.aurelio.mobilegamestudio</string>
+</resources>
