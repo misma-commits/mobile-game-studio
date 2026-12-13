@@ -6,7 +6,7 @@ Estúdio profissional de desenvolvimento de jogos **mobile**:
 - **3D** com [Three.js](https://threejs.org)
 - **Android** com [Capacitor](https://capacitorjs.com) — o `.aab` da Play
   Store é gerado automaticamente na nuvem pelo GitHub Actions
-- **Agentes de IA** com 237 skills em `.agents/skills/` (gamedev,
+- **Agentes de IA** com 4 skills bundled no plugin (incl. `create-3d-asset`: foto/texto → modelo 3D `.glb`) e 237 skills externas em `.agents/skills/` após a instalação (gamedev,
   superpowers, ui-ux-pro-max, Capgo/Capacitor e
   claude-code-game-studios) — ver `AGENTS.md`
 
@@ -63,7 +63,7 @@ nunca se repete. Para mudar a versão visível (`versionName`), edite
 ## Estrutura
 
 ```
-.agents/skills/     237 skills dos agentes
+.agents/skills/     237 skills externas (após instalar; ver AGENTS.md)
 src/main.ts         menu do estúdio (lazy import por jogo)
 src/games/          jogos: phaser-demo.ts (2D), three-demo.ts (3D)
 android/            projeto nativo Capacitor
