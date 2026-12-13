@@ -1,0 +1,4 @@
+# Codex: studio MCP server (run codex from the repository root)
+[mcp_servers.mobile-game-studio]
+command = "node"
+args = ["mcp-server/server.mjs"]
