@@ -18,6 +18,9 @@ android/gradle/wrapper/gradle-wrapper.jar
 *.apk
 
 # IDE / sistema
-.vscode/
+.vscode/*
 .idea/
 .DS_Store
+
+# VS Code MCP config is part of the studio package
+!.vscode/mcp.json
