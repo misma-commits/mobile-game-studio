@@ -36,6 +36,15 @@ const tools = [
     },
   },
   {
+    name: 'asset_manifest_template',
+    description:
+      'Return the asset manifest template for a new 3D asset (create-3d-asset skill): provenance, observed/inferred/uncertain, dimensions, pivot, collision, budgets.',
+    inputSchema: {
+      type: 'object',
+      properties: { asset_id: { type: 'string', description: 'kebab-case asset id' } },
+    },
+  },
+  {
     name: 'android_build_plan',
     description:
       'Return the exact steps and secrets needed to build and sign the Android .aab via GitHub Actions.',
@@ -57,10 +66,41 @@ function studioInfo() {
 }
 
 function listSkills() {
-  const dir = join(ROOT, '.agents', 'skills');
-  if (!existsSync(dir)) return 'No .agents/skills directory in this project root.';
-  const skills = readdirSync(dir).sort();
-  return `${skills.length} skills available:\n${skills.join('\n')}`;
+  // Bundled skills ship in the plugin and exist in a clean checkout.
+  // External skills live in .agents/skills (installed via `npx skills add`,
+  // recorded in skills-lock.json) and may be absent — never hide bundled ones.
+  const lines = [];
+  const bundledDir = join(ROOT, 'plugins', 'mobile-game-studio', 'skills');
+  const bundled = existsSync(bundledDir) ? readdirSync(bundledDir).sort() : [];
+  lines.push(`Bundled skills (${bundled.length}) — plugins/mobile-game-studio/skills/:`);
+  for (const name of bundled) {
+    lines.push(`- ${name} | plugins/mobile-game-studio/skills/${name} | source: bundled (this repo)`);
+  }
+  const externalDir = join(ROOT, '.agents', 'skills');
+  if (!existsSync(externalDir)) {
+    lines.push(
+      'External skills: .agents/skills not present in this checkout. ' +
+        'Install with the commands in AGENTS.md (npx skills add ...); bundled skills above still work.',
+    );
+    return lines.join('\n');
+  }
+  let lock = {};
+  const lockPath = join(ROOT, 'skills-lock.json');
+  if (existsSync(lockPath)) {
+    try {
+      lock = JSON.parse(readFileSync(lockPath, 'utf8')).skills || {};
+    } catch {
+      lock = {};
+    }
+  }
+  const external = readdirSync(externalDir).sort();
+  lines.push(`External skills (${external.length}) — .agents/skills/:`);
+  for (const name of external) {
+    const source = lock[name]?.source || 'external (manual copy, not in skills-lock.json)';
+    lines.push(`- ${name} | .agents/skills/${name} | source: ${source}`);
+  }
+  lines.push(`Total available: ${bundled.length + external.length} (${bundled.length} bundled + ${external.length} external).`);
+  return lines.join('\n');
 }
 
 function scaffoldGame({ name, kind }) {
@@ -90,10 +130,25 @@ function androidBuildPlan() {
   ].join('\n');
 }
 
+function assetManifestTemplate({ asset_id = 'my-asset' } = {}) {
+  return JSON.stringify({
+    asset_id,
+    provenance: 'photo | photos | text | original design',
+    dimensions_m: { width: 0, height: 0, depth: 0 },
+    scale_confidence: 'measured | estimated | assumed',
+    pivot: 'ground-contact center, Y up, -Z forward',
+    collision: { type: 'box', size_m: [0, 0, 0] },
+    triangles: 0, materials: 0, textures: [], glb_kb: 0,
+    observed: [], inferred: [], uncertain: [],
+    runtime_dependencies: [],
+  }, null, 2);
+}
+
 const handlers = {
   studio_info: studioInfo,
   list_skills: listSkills,
   scaffold_game: scaffoldGame,
+  asset_manifest_template: assetManifestTemplate,
   android_build_plan: androidBuildPlan,
 };
 
