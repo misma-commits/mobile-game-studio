@@ -7,7 +7,7 @@ other MCP-capable tool.
 | Environment | Guide | What you get |
 |---|---|---|
 | **Claude Code** | [claude-code.md](claude-code.md) | Plugin: skills + agents + MCP, one-command install |
-| **Codex / ChatGPT** | [codex-chatgpt.md](codex-chatgpt.md) | `AGENTS.md` + skills (4 bundled + 237 external in `.agents/skills/` after install) + MCP |
+| **Codex / ChatGPT** | [codex-chatgpt.md](codex-chatgpt.md) | `AGENTS.md` + skills (5 bundled + 237 external in `.agents/skills/` after install) + MCP |
 | **Antigravity** | [antigravity.md](antigravity.md) | Rules + skills + MCP |
 | **Cursor / VS Code** | [cursor-vscode.md](cursor-vscode.md) | Rules + MCP config committed in the repo |
 | **Manus & others** | [manus-and-others.md](manus-and-others.md) | Clone the repo and point the agent at `AGENTS.md` + MCP |
