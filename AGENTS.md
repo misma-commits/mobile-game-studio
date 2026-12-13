@@ -50,7 +50,7 @@ várias quando necessário:
   playtest, times por domínio (team-combat, team-ui, team-release…)
   e checklists de lançamento.
 
-Total: **237 skills**.
+Total externo: **237 skills** em `.agents/skills/` (instaladas localmente; ainda não estão no checkout limpo do GitHub). Skills **bundled** do plugin: **4** (`create-mobile-game`, `create-3d-asset`, `build-android-aab`, `game-studio-team`) em `plugins/mobile-game-studio/skills/` — são as que existem num clone limpo. O MCP `list_skills` reporta nome, local e fonte de cada uma.
 
 ## Regras de coordenação
 
