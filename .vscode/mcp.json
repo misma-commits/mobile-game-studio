@@ -1,0 +1,1 @@
+{"servers":{"mobile-game-studio":{"args":["${workspaceFolder}/mcp-server/server.mjs"],"command":"node","type":"stdio"}}}
